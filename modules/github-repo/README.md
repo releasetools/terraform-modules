@@ -123,6 +123,6 @@ workflow uses to mint the provider token.
 ## Dependency updates
 
 Renovate keeps the Terraform and provider versions current. Its config
-(`renovate.json`) extends the org-wide preset in
-[`releasetools/.github`](https://github.com/releasetools/.github/blob/main/default.json),
+(`renovate.json`) extends the shared preset in
+[`MihaiBojin/renovate`](https://github.com/MihaiBojin/renovate/blob/main/default.json),
 so update policy lives in one place.
