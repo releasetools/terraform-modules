@@ -9,6 +9,7 @@ spans more than one module is a single PR and a single tag.
 |---|---|
 | [`github-repo`](modules/github-repo) | Create and configure a GitHub repository: settings, labels, environments, Actions permissions, and a branch ruleset. Optionally checks that required Actions secrets exist. |
 | [`github-app`](modules/github-app) | Tooling for a shared GitHub App that automates repositories — create it from a manifest, store its credentials, and manage which repos its installation can reach. |
+| [`github-runners`](modules/github-runners) | Prepare an owner's repositories for self-hosted runners registered by a GitHub App: a runner variable, a runner group or installation access, and fork approval on public repositories. |
 
 ## Referencing a module
 
@@ -30,7 +31,7 @@ One tag stream covers every module. A tag like `v0.1.0` pins the whole repo, so 
 consumer that bumps `?ref=` moves all the modules it uses together. Release with
 semver tags; consumers pin `?ref=`.
 
-The root `VERSION` file holds the next release version for both modules.
+The root `VERSION` file holds the next release version for every module.
 `.releasetools.yaml` declares one project with a shared `CHANGELOG.md`.
 Pull requests run the releasetools version and changelog guards.
 

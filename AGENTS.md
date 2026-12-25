@@ -18,6 +18,9 @@ path plus a `?ref=` tag.
   from a manifest, store credentials, and manage installation repo access.
   Managing repository **environments** needs the App's `actions` permission, not
   just `administration` — GitHub gates the environments API behind Actions.
+- `modules/github-runners` prepares one owner's repositories for App-registered
+  self-hosted runners and outputs the scopes the runner controller registers in.
+  Its tests use mock providers: `tofu test` or `terraform test`.
 
 ## Working here
 
