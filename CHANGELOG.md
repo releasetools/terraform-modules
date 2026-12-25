@@ -22,6 +22,14 @@ outside Terraform's control. GitHub provider 6.13 or later within version 6 is r
 New GitHub Apps request permission to open pull requests. Existing Apps
 need that permission enabled in their settings and approved on each installation.
 
+The new github-runners module prepares one owner's repositories for
+self-hosted runners that a GitHub App registers. On each repository it sets
+an Actions variable that workflows read to choose their runner, and on public
+repositories it requires approval for runs from outside contributors. An
+organization can get a runner group limited to those repositories, and a
+personal account's App installation gets access to each one. Applying the
+module needs `gh` on the PATH.
+
 ## 0.2.0 - 2026-09-20
 
 ### Changed

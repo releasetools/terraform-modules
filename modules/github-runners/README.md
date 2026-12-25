@@ -31,7 +31,7 @@ provider "github" {
 }
 
 module "acme" {
-  source    = "git::https://github.com/releasetools/terraform-modules.git//modules/github-runners?ref=v0.4.0"
+  source    = "git::https://github.com/releasetools/terraform-modules.git//modules/github-runners?ref=v0.3.0"
   providers = { github = github.acme }
 
   owner           = "acme"
