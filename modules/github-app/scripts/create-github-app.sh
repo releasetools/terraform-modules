@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Create an automation GitHub App from manifest.json via the App-manifest flow,
-# then store its credentials as GH_APP_* (org variables + secret, or print them
-# for a personal-account app).
+# then store its credentials as GH_APP_* (org variables + secret, one repository
+# environment, or printed for a personal-account app).
 #
 # Flow:
 #   1. Choose the owner — an organization or your personal account.
@@ -14,6 +14,8 @@
 # Env overrides: OWNER (org name, or your login / "@me" for a personal app; also
 #   accepts the legacy ORG), APP_NAME (globally unique on GitHub), APP_URL
 #   (homepage), PORT, VISIBILITY (all|private, org only), MANIFEST.
+#   REPO (owner/name) with ENVIRONMENT stores the credentials in that existing
+#   environment instead of on the org.
 set -euo pipefail
 
 PORT="${PORT:-8723}"
@@ -26,6 +28,15 @@ for c in gh jq python3; do
 done
 gh auth status >/dev/null 2>&1 || { echo "error: run 'gh auth login' first" >&2; exit 1; }
 [ -f "$MANIFEST" ] || { echo "error: manifest not found: $MANIFEST" >&2; exit 1; }
+
+# GitHub shows the private key once, so check its destination before creating the app.
+REPO="${REPO:-}"
+ENVIRONMENT="${ENVIRONMENT:-}"
+if [ -n "$REPO$ENVIRONMENT" ]; then
+  [ -n "$REPO" ] && [ -n "$ENVIRONMENT" ] || { echo "error: set REPO and ENVIRONMENT together" >&2; exit 1; }
+  gh api "repos/$REPO/environments/$ENVIRONMENT" >/dev/null 2>&1 \
+    || { echo "error: environment '$ENVIRONMENT' not found on $REPO; create it first" >&2; exit 1; }
+fi
 
 USER_LOGIN="$(gh api user --jq .login)"
 
@@ -182,7 +193,13 @@ if [ "$APP_OWNER" != "$OWNER" ]; then
   echo "         (delete it at $HTML_URL and re-run, picking the right owner.)" >&2
 fi
 
-if [ "$OWNER_KIND" = "org" ]; then
+if [ -n "$ENVIRONMENT" ]; then
+  echo "Storing credentials in the '$ENVIRONMENT' environment of ${REPO}…"
+  gh secret   set GH_APP_PRIVATE_KEY --repo "$REPO" --env "$ENVIRONMENT" <"$PEM_FILE"
+  gh variable set GH_APP_ID          --repo "$REPO" --env "$ENVIRONMENT" --body "$APP_ID"
+  gh variable set GH_APP_CLIENT_ID   --repo "$REPO" --env "$ENVIRONMENT" --body "$CLIENT_ID"
+  echo "Set variables GH_APP_ID, GH_APP_CLIENT_ID and secret GH_APP_PRIVATE_KEY."
+elif [ "$OWNER_KIND" = "org" ]; then
   echo "Storing org-level credentials on '$APP_OWNER' (visibility: $VISIBILITY)…"
   gh variable set GH_APP_ID        --org "$APP_OWNER" --visibility "$VISIBILITY" --body "$APP_ID"
   gh variable set GH_APP_CLIENT_ID --org "$APP_OWNER" --visibility "$VISIBILITY" --body "$CLIENT_ID"

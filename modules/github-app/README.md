@@ -39,6 +39,20 @@ settings page, then accept the request on each installation.
 Overrides (skip the prompt): `OWNER=<org>` (or your login for a personal app),
 `PORT`, `VISIBILITY`, `MANIFEST`.
 
+### Store the credentials in one environment
+
+Every workflow that can read the org secret can act as the App. To keep the key
+to one repository's deployment environment, name both:
+
+```sh
+REPO=your-org/your-repo ENVIRONMENT=release scripts/create-github-app.sh
+```
+
+The environment must already exist; the script checks before it creates the App.
+It sets the same three `GH_APP_*` names there and nothing on the org. An App with
+one job rarely needs every permission in `manifest.json`, so pass a smaller file
+with `MANIFEST`.
+
 ## Pin installation access
 
 Install the App on your repos (the script prints the link). Find the installation
@@ -84,7 +98,7 @@ there.
 
 ## Requirements
 
-- Terraform >= 1.15, `integrations/github` ~> 6.12
+- Terraform >= 1.15 or OpenTofu (checked with 1.13.13), `integrations/github` ~> 6.12
 - `gh`, `jq`, and `python3` for the create script
 
 ## Dependency updates
