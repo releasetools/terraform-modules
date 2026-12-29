@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 - 2026-12-29
+
+### Added
+
+The github-app module's `create-github-app.sh` can store a new App's
+credentials in one repository environment. Set `REPO` and `ENVIRONMENT`; the
+environment must already exist. Without them the credentials still go to the
+organization. The github-app module also works with OpenTofu, checked with
+1.13.13.
+
 ## 0.3.0 - 2026-12-26
 
 ### Changed
